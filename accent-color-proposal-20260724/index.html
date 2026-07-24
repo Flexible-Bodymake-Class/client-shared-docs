@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>FBC Brand Guide — Accent Color Proposal</title>
+<style>
+  :root {
+    --primary: #2E3A4A;
+    --primary-light: #5A6B7A;
+    --secondary: #DCE3E8;
+    --secondary-light: #F5F7F9;
+    --bg: #FDFEFE;
+    --bg-card: #FFFFFF;
+    --text: #232A33;
+    --text-light: #6B7580;
+    --border: #E5E9EC;
+    --shadow: 0 1px 2px rgba(46,58,74,0.06), 0 8px 24px rgba(46,58,74,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161B;
+      --bg-card: #1A2028;
+      --primary: #8FA3B8;
+      --primary-light: #6E8095;
+      --secondary: #2B3541;
+      --secondary-light: #232B34;
+      --text: #E7ECEF;
+      --text-light: #98A5B0;
+      --border: #2E3844;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Meiryo", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header.intro {
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    color: var(--primary);
+  }
+
+  .intro p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--text);
+    max-width: 62ch;
+  }
+
+  .ng-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .ng-chip {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--secondary-light);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+  }
+
+  .ng-chip::before {
+    content: "✕ ";
+    opacity: 0.6;
+  }
+
+  section.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-head .name-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .panel-label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    font-family: Georgia, serif;
+  }
+
+  .panel-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .panel-hex {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel-body {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 24px;
+    padding: 22px 26px 26px;
+    align-items: start;
+  }
+
+  .swatch {
+    width: 96px;
+    height: 96px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .desc {
+    font-size: 14px;
+    color: var(--text);
+    margin: 0 0 14px;
+    max-width: 46ch;
+  }
+
+  .risk {
+    display: inline-block;
+    font-size: 12px;
+    color: #8A6A2E;
+    background: rgba(176,141,87,0.14);
+    border: 1px solid rgba(176,141,87,0.3);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .risk { color: #D8B87C; background: rgba(216,184,124,0.12); border-color: rgba(216,184,124,0.28); }
+  }
+
+  .mock {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .mock-heading {
+    font-size: 13px;
+    font-weight: 700;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--mock-accent, var(--primary));
+  }
+
+  .mock-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--mock-accent, var(--secondary));
+    color: #fff;
+  }
+
+  .mock-cta {
+    font-size: 12px;
+    padding: 7px 16px;
+    border-radius: 3px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .mock-caption {
+    width: 100%;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  section.baseline .panel-head { background: var(--secondary-light); }
+  section.baseline .swatch-row { display: flex; gap: 6px; }
+  section.baseline .swatch-row .swatch { width: 44px; height: 44px; }
+
+  footer.decide {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer.decide p {
+    font-size: 14px;
+    margin: 0 0 16px;
+  }
+
+  .decide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .decide-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 14px;
+    padding: 10px 14px;
+    background: var(--secondary-light);
+    border-radius: 3px;
+  }
+
+  .decide-item b { color: var(--primary); font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="intro">
+    <p class="eyebrow">FBC Brand Guide — Accent Color Proposal</p>
+    <h1>差し色、足しますか？<br>足すなら、どの方向性が良さそうですか？</h1>
+    <p>ネイビー・淡いブルーグレー・白・黒だけに絞った現行の確定案は、上品で静かな印象を狙ったものです。ただ、CTAボタンやタグなど「ここぞ」という場所に使える差し色が一切ない状態でもあります。もし1色だけ足すなら、という前提で3つの方向性を用意しました。</p>
+    <p style="font-size:13px; color:var(--text-light);">いただいたNGカラーには当たらない色域から選んでいます。</p>
+    <div class="ng-note">
+      <span class="ng-chip">ピンク</span>
+      <span class="ng-chip">ミント</span>
+      <span class="ng-chip">イエロー</span>
+      <span class="ng-chip">オレンジ</span>
+      <span class="ng-chip">赤全般</span>
+    </div>
+  </header>
+
+  <section class="panel baseline">
+    <div class="panel-head">
+      <div class="name-group">
+        <span class="panel-label">案 0</span>
+        <p class="panel-title">差し色なし（現行の確定版）</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="swatch-row">
+        <div class="swatch" style="background:#2E3A4A;"></div>
+        <div class="swatch" style="background:#DCE3E8;"></div>
+        <div class="swatch" style="background:#FFFFFF; border-color:#ddd;"></div>
+      </div>
+      <div>
+        <p class="desc">ネイビー・淡いブルーグレー・白・黒のみ。強調は色の濃淡と余白だけで作る、最も静かな配色。</p>
+        <div class="mock">
+          <span class="mock-heading" style="--mock-accent:#2E3A4A;">見出しサンプル</span>
+          <span class="mock-tag" style="--mock-accent:#5A6B7A;">タグ</span>
+          <span class="mock-cta">申し込みへ進む</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="name-group">
+        <span class="panel-label">案 1</span>
+        <p class="panel-title">深緑（ディープボトルグリーン）</p>
+      </div>
+      <span class="panel-hex">#3F5449</span>
+    </div>
+    <div class="panel-body">
+      <div class="swatch" style="background:#3F5449;"></div>
+      <div>
+        <p class="desc">ネイビーと同じく落ち着いた寒色系なので、世界観を崩さずに「少しだけ体温が通う」印象を足せます。柔軟性を「育てる」というFBCの言葉とも相性が良い色です。</p>
+        <div class="mock">
+          <span class="mock-heading" style="--mock-accent:#3F5449;">見出しサンプル</span>
+          <span class="mock-tag" style="--mock-accent:#3F5449;">タグ</span>
+          <span class="mock-cta">申し込みへ進む</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="name-group">
+        <span class="panel-label">案 2</span>
+        <p class="panel-title">焦茶（エスプレッソブラウン）</p>
+      </div>
+      <span class="panel-hex">#5C4A3D</span>
+    </div>
+    <div class="panel-body">
+      <div class="swatch" style="background:#5C4A3D;"></div>
+      <div>
+        <p class="desc">革・木材を思わせる低彩度の茶色。ネイビーとは寒暖が対になるため、3色の中では最も「差し色として効く」一方、暖色寄りな点は要確認です。</p>
+        <div class="mock">
+          <span class="mock-heading" style="--mock-accent:#5C4A3D;">見出しサンプル</span>
+          <span class="mock-tag" style="--mock-accent:#5C4A3D;">タグ</span>
+          <span class="mock-cta">申し込みへ進む</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="name-group">
+        <span class="panel-label">案 3</span>
+        <p class="panel-title">くすみゴールド</p>
+      </div>
+      <span class="panel-hex">#B08D57</span>
+    </div>
+    <div class="panel-body">
+      <div class="swatch" style="background:#B08D57;"></div>
+      <div>
+        <p class="risk">要確認：イエロー・オレンジに近い色域です</p>
+        <p class="desc">以前の案Cで検討していたくすみゴールド。高級感は一番出ますが、NGカラーの「イエロー」「オレンジ」に近い色域なので、この案だけは汰一さんに直接見て判断していただきたいです。</p>
+        <div class="mock">
+          <span class="mock-heading" style="--mock-accent:#B08D57;">見出しサンプル</span>
+          <span class="mock-tag" style="--mock-accent:#B08D57;">タグ</span>
+          <span class="mock-cta">申し込みへ進む</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="name-group">
+        <span class="panel-label">案 4</span>
+        <p class="panel-title">コーラルレッド（旧・案Aの色）</p>
+      </div>
+      <span class="panel-hex">#E8604A</span>
+    </div>
+    <div class="panel-body">
+      <div class="swatch" style="background:#E8604A;"></div>
+      <div>
+        <p class="risk" style="color:#9B3A2E; background:rgba(232,96,74,0.12); border-color:rgba(232,96,74,0.32);">NGカラー「赤全般」に該当します</p>
+        <p class="desc">当初のカラー案A（既存会員サイト寄せ）で使っていた色そのものです。NGカラーのご回答を踏まえて確定版からは外しましたが、「案Aとの連続性」を優先するなら、あえて残すという判断もあり得るため、参考として並べています。</p>
+        <div class="mock">
+          <span class="mock-heading" style="--mock-accent:#E8604A;">見出しサンプル</span>
+          <span class="mock-tag" style="--mock-accent:#E8604A;">タグ</span>
+          <span class="mock-cta">申し込みへ進む</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="decide">
+    <p>汰一さんには、以下のどれが近いかだけ教えていただければOKです。</p>
+    <div class="decide-list">
+      <div class="decide-item"><b>案 0</b> このまま差し色なしでいく</div>
+      <div class="decide-item"><b>案 1</b> 深緑を足す</div>
+      <div class="decide-item"><b>案 2</b> 焦茶を足す</div>
+      <div class="decide-item"><b>案 3</b> くすみゴールドを足す（色域リスクは把握した上で）</div>
+      <div class="decide-item"><b>案 4</b> コーラルレッドを残す（NGカラー「赤全般」に該当することを承知の上で）</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
