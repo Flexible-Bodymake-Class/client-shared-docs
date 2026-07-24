@@ -4,17 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Flexible Bodymake Class Brand Guide（Draft）</title>
+<title>Flexible Bodymake Class Brand Guide</title>
 <style>
   :root {
-    --primary: #5A6B7A;
-    --primary-dark: #2E3A4A;
+    --primary: #2E3A4A;
+    --primary-light: #5A6B7A;
     --secondary: #DCE3E8;
     --secondary-light: #F5F7F9;
-    --accent: #E8604A;
     --bg: #FFFFFF;
     --bg-sub: #FAFAFA;
-    --text: #333333;
+    --text: #2B2B2B;
     --text-light: #6B7580;
     --border-light: #E5E9EC;
   }
@@ -55,13 +54,13 @@
 
   h2 {
     font-size: 22px;
-    color: var(--primary-dark);
+    color: var(--primary);
     margin: 0 0 8px;
     letter-spacing: 0.05em;
   }
 
   h2 .num {
-    color: var(--accent);
+    color: var(--primary-light);
     font-family: Georgia, "Times New Roman", serif;
     margin-right: 10px;
   }
@@ -74,6 +73,17 @@
     padding-bottom: 24px;
   }
 
+  h3.block-title {
+    font-size: 13px;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+    margin: 32px 0 12px;
+  }
+
+  h3.block-title:first-child {
+    margin-top: 0;
+  }
+
   /* Hero */
   .hero {
     text-align: center;
@@ -84,7 +94,7 @@
   .hero .eyebrow {
     font-size: 12px;
     letter-spacing: 0.25em;
-    color: var(--primary);
+    color: var(--primary-light);
     margin-bottom: 18px;
   }
 
@@ -92,9 +102,15 @@
     font-family: Georgia, "Times New Roman", serif;
     font-size: 44px;
     font-weight: 400;
-    color: var(--primary-dark);
+    color: var(--primary);
     margin: 0 0 10px;
     letter-spacing: 0.02em;
+  }
+
+  .hero .abbr {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 22px;
   }
 
   .hero .sub {
@@ -111,7 +127,7 @@
     color: var(--text);
   }
 
-  .hero .draft-badge {
+  .hero .guide-badge {
     display: inline-block;
     font-size: 12px;
     color: var(--primary);
@@ -125,18 +141,17 @@
   .pill-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     justify-content: center;
   }
 
   .pill {
     display: inline-block;
-    padding: 8px 20px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
+    padding: 8px 18px;
+    color: var(--primary);
+    background: var(--secondary-light);
     border-radius: 999px;
     font-size: 13px;
-    background: #FFFFFF;
   }
 
   /* Card grid */
@@ -166,10 +181,97 @@
     color: var(--text);
   }
 
+  .card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .card li {
+    margin-bottom: 6px;
+  }
+
+  /* Concept statement */
+  .concept-statement {
+    text-align: center;
+    padding: 48px 20px 8px;
+  }
+
+  .concept-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--primary-light);
+    margin-bottom: 14px;
+  }
+
+  .concept-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    color: var(--primary);
+    line-height: 1.6;
+  }
+
+  /* Check list (promise items) */
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 28px;
+  }
+
+  .check-list li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+
+  .check-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--primary-light);
+  }
+
+  /* Principle list (roadmap) */
+  .principle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .principle {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .principle-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    color: var(--primary-light);
+    min-width: 40px;
+    line-height: 1.4;
+  }
+
+  .principle-body h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--primary);
+    letter-spacing: 0.02em;
+  }
+
+  .principle-body p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+
   /* Color swatches */
   .swatch-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 20px;
   }
 
@@ -212,35 +314,20 @@
     margin-top: 10px;
   }
 
-  .compare-row {
-    display: flex;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  .mini-swatch {
-    flex: 1;
-    text-align: center;
-    border: 1px solid var(--border-light);
-    border-radius: 4px;
-    overflow: hidden;
-    font-size: 11px;
-  }
-
-  .mini-swatch .face {
-    height: 32px;
-  }
-
-  .mini-swatch .label {
-    padding: 6px 4px;
-    color: var(--text-light);
-  }
-
-  .plan-label {
+  .avoid-label {
     font-size: 12px;
     color: var(--primary);
-    margin: 24px 0 4px;
-    font-weight: bold;
+    letter-spacing: 0.05em;
+    margin: 24px 0 8px;
+  }
+
+  .avoid-note {
+    background: var(--bg-sub);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--text-light);
   }
 
   /* Usage examples */
@@ -259,7 +346,7 @@
 
   .cta-button {
     display: inline-block;
-    background: var(--accent);
+    background: var(--primary);
     color: #FFFFFF;
     padding: 12px 32px;
     border-radius: 999px;
@@ -284,9 +371,8 @@
   }
 
   .ratio-white { background: #FFFFFF; flex: 70; color: var(--text-light); }
-  .ratio-secondary { background: var(--secondary); flex: 20; }
-  .ratio-slate { background: var(--primary); flex: 5; color: #fff; }
-  .ratio-coral { background: var(--accent); flex: 5; color: #fff; }
+  .ratio-secondary { background: var(--secondary); flex: 20; color: var(--primary); }
+  .ratio-primary { background: var(--primary); flex: 10; color: #fff; }
 
   /* Typography */
   .type-sample {
@@ -306,19 +392,25 @@
   .type-sample .en-heading {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 30px;
-    color: var(--primary-dark);
+    color: var(--primary);
   }
 
   .type-sample .jp-heading {
     font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
     font-weight: bold;
     font-size: 22px;
-    color: #333333;
+    color: var(--text);
   }
 
   .type-sample .jp-body {
     font-size: 14px;
     color: var(--text);
+  }
+
+  .type-sample .num-display {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    color: var(--primary-light);
   }
 
   /* Photo direction */
@@ -338,13 +430,13 @@
   .photo-ok {
     background: var(--secondary-light);
     border: 1px solid var(--secondary);
-    color: var(--primary-dark);
+    color: var(--text);
   }
 
   .photo-ng {
-    background: #FBF3F1;
-    border: 1px solid #EAD5CF;
-    color: #8a4a3c;
+    background: var(--bg-sub);
+    border: 1px solid var(--border-light);
+    color: var(--text-light);
   }
 
   .photo-box .mark {
@@ -353,6 +445,9 @@
     display: block;
     margin-bottom: 8px;
   }
+
+  .photo-ok .mark { color: var(--primary); }
+  .photo-ng .mark { color: var(--text-light); }
 
   /* Copy tone table */
   table.tone-table {
@@ -374,6 +469,20 @@
     letter-spacing: 0.05em;
   }
 
+  .avoid-word-list {
+    columns: 2;
+    column-gap: 32px;
+    font-size: 13px;
+    color: var(--text-light);
+    padding-left: 18px;
+    margin: 0;
+  }
+
+  .avoid-word-list li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+
   .headline-compare {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -393,8 +502,8 @@
   }
 
   .headline-bad {
-    background: #FBF3F1;
-    border-left: 3px solid var(--accent);
+    background: var(--bg-sub);
+    border-left: 3px solid var(--primary-light);
   }
 
   .headline-good .tag, .headline-bad .tag {
@@ -402,6 +511,47 @@
     font-size: 11px;
     color: var(--text-light);
     margin-bottom: 6px;
+  }
+
+  /* Price cards */
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .price-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .price-card .plan-name {
+    font-size: 12px;
+    color: var(--primary-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .price-card .price {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .price-card .price-sub {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .price-card .price-note {
+    font-size: 12px;
+    color: var(--text-light);
   }
 
   /* Do / Don't */
@@ -422,14 +572,14 @@
   }
 
   .dodont-col.dont {
-    background: #FBF3F1;
-    border-top: 3px solid var(--accent);
+    background: var(--bg-sub);
+    border-top: 3px solid var(--primary-light);
   }
 
   .dodont-col h3 {
     margin-top: 0;
     font-size: 15px;
-    color: var(--primary-dark);
+    color: var(--primary);
   }
 
   .dodont-col ul {
@@ -442,34 +592,17 @@
     margin-bottom: 8px;
   }
 
-  /* Client input required */
-  .client-list {
-    columns: 2;
-    column-gap: 32px;
-    font-size: 13px;
-    padding-left: 18px;
-  }
-
-  .client-list li {
-    margin-bottom: 8px;
-    break-inside: avoid;
-  }
-
-  .guide-link {
-    margin-top: 20px;
-    font-size: 13px;
-    color: var(--primary);
-    border: 1px dashed var(--secondary);
-    padding: 12px 16px;
-    border-radius: 4px;
-    background: #FFFFFF;
-  }
-
   footer {
     padding: 48px 0 64px;
     font-size: 12px;
     color: var(--text-light);
     border-top: 1px solid var(--border-light);
+  }
+
+  footer p.footer-title {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 0.05em;
   }
 
   footer ul {
@@ -499,10 +632,12 @@
     .swatch-grid,
     .photo-compare,
     .headline-compare,
-    .dodont-grid {
+    .dodont-grid,
+    .check-list,
+    .price-grid {
       grid-template-columns: 1fr;
     }
-    .client-list {
+    .avoid-word-list {
       columns: 1;
     }
     section { padding: 40px 0; }
@@ -512,23 +647,143 @@
 </head>
 <body>
 
-<!-- 1. Hero -->
+<!-- Hero -->
 <div class="hero">
   <div class="eyebrow serif">- オンラインサロン -</div>
   <h1 class="serif">Flexible Bodymake Class</h1>
+  <div class="abbr">略称：FBC</div>
   <div class="sub">FLEXIBLE BODYMAKE CLASS</div>
   <p class="definition">
     年齢や運動経験に関係なく、正しい身体の使い方を学んで「しなやかで、強く、美しい身体」を一生ものにするオンラインボディメイククラス。
   </p>
-  <span class="draft-badge">Brand Guide（Draft / カラー未確定）2026-07-05</span>
+  <span class="guide-badge">Brand Guide（確定版）2026-07-24</span>
 </div>
 
 <div class="wrap">
 
-  <!-- 2. Keywords -->
+  <!-- 01. ミッション・ビジョン・コンセプト -->
   <section>
-    <h2><span class="num serif">02</span>ブランドキーワード</h2>
-    <p class="section-lead">会員に響く言葉。コピーライティング・見出し制作時の基準語。</p>
+    <h2><span class="num serif">01</span>ミッション・ビジョン・コンセプト</h2>
+    <p class="section-lead">brand.md Brand Essence（確定文言）。改変・要約での引用も避け、このまま使用する。</p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Mission</h3>
+        <p>体の使い方を学べる環境を通じて、悩みを根本から解決する</p>
+      </div>
+      <div class="card">
+        <h3>Vision</h3>
+        <p>自分の体を理解し、自信に満ち溢れて生きる人を増やす</p>
+      </div>
+    </div>
+    <div class="concept-statement">
+      <div class="concept-label serif">CONCEPT</div>
+      <div class="concept-text">体の使い方から、人生が変わる</div>
+    </div>
+  </section>
+
+  <!-- 02. ブランドの核 -->
+  <section class="tinted">
+    <h2><span class="num serif">02</span>ブランドの核</h2>
+    <p class="section-lead">brand.md Brand Essence（Core Message／Promise／5原則）と Brand Personality に基づく。</p>
+
+    <h3 class="block-title">Core Message</h3>
+    <div class="example-box">
+      <p style="font-size:16px; color:var(--primary); margin:0 0 12px;">「身体は本来もっと自由に動ける。」</p>
+      <p style="margin:0 0 8px; font-size:14px;">柔らかさや美しい姿勢に才能や年齢は関係なく、必要なのは正しい身体の使い方を知ること。</p>
+      <p style="margin:0 0 8px; font-size:14px;">身体が変わることで自信が生まれ、挑戦できることが増え、なりたい自分へ近づいていける。</p>
+      <p style="margin:0; font-size:14px;">「自分の身体には、まだまだ可能性がある。」— その事実を、一人でも多くの方に実感してほしい。</p>
+    </div>
+
+    <h3 class="block-title">Promise</h3>
+    <p style="font-size:14px; margin:0 0 16px;">単に身体が柔らかくなることではなく、解剖学に基づいた正しい身体の使い方を学び、メンタルや思考も育てながら、一生使える身体をつくること。</p>
+    <p class="note" style="margin:0 0 8px;">実感してもらいたい変化</p>
+    <ul class="check-list">
+      <li>開脚や前屈など柔軟性の向上</li>
+      <li>姿勢改善</li>
+      <li>肩こり・腰痛など不調の改善</li>
+      <li>ボディラインの変化</li>
+      <li>運動が楽しくなる</li>
+      <li>日常生活が快適になる</li>
+      <li>年齢を重ねても自分の身体に自信を持てる</li>
+    </ul>
+
+    <h3 class="block-title">FBCが考える「正しい身体づくり」5原則</h3>
+    <div class="principle-list">
+      <div class="principle">
+        <div class="principle-num serif">01</div>
+        <div class="principle-body">
+          <h4>解剖学・運動学に基づく</h4>
+          <p>経験や感覚でなく、構造と機能に基づいた再現性のある方法。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num serif">02</div>
+        <div class="principle-body">
+          <h4>身体の構造に逆らわない</h4>
+          <p>無理に柔らかくせず、筋肉・関節・神経の仕組みに沿って動きを引き出す。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num serif">03</div>
+        <div class="principle-body">
+          <h4>身体だけでなく心も整える</h4>
+          <p>安心感・呼吸・自律神経など心理的要素も含めて考える。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num serif">04</div>
+        <div class="principle-body">
+          <h4>柔軟性を「使える能力」として育てる</h4>
+          <p>安定性（筋力）×コントロール（神経・運動学習）×伸長性（ストレッチ）の調和で得られる「自由に動ける能力」。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="principle-num serif">05</div>
+        <div class="principle-body">
+          <h4>順序を大切にする</h4>
+          <p>土台→基礎→応用。順序が最も効率的で安全。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block-title">Values</h3>
+    <p style="font-size:14px; margin:0;">人それぞれ目指す体は違う。その方が必要としている心身の変化を提供する。</p>
+
+    <h3 class="block-title">Core Idea・差別化ポイント</h3>
+    <p style="font-size:14px; margin:0 0 12px;">柔軟性 × 筋力 × 身体の使い方（ロードマップ設計による体系的な変化）</p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>①</h3>
+        <p>体系化されたロードマップ</p>
+      </div>
+      <div class="card">
+        <h3>②</h3>
+        <p>講師の実績と誠実な語り</p>
+      </div>
+      <div class="card">
+        <h3>③</h3>
+        <p>上品で静かな世界観</p>
+      </div>
+    </div>
+
+    <h3 class="block-title">ブランドイメージ</h3>
+    <p class="note" style="margin:0 0 8px;">優先順位：高級感 &gt; 専門性 &gt; 親しみやすさ</p>
+    <div class="card-grid">
+      <div class="card">
+        <h3>与えたい印象</h3>
+        <p>上品／落ち着いている／専門的／清潔感がある</p>
+      </div>
+      <div class="card">
+        <h3>避けたい印象</h3>
+        <p>安っぽい／派手すぎる／スポーティすぎる／医療っぽすぎる／美容広告っぽすぎる</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. ブランドキーワード -->
+  <section>
+    <h2><span class="num serif">03</span>ブランドキーワード</h2>
+    <p class="section-lead">Voice &amp; Tone の Recommended Words（全24語）。コピーライティング・見出し制作の基準語。</p>
     <div class="pill-list">
       <span class="pill">しなやか</span>
       <span class="pill">整える</span>
@@ -536,44 +791,84 @@
       <span class="pill">無理なく続ける</span>
       <span class="pill">一生使える身体</span>
       <span class="pill">年齢を理由に諦めない</span>
+      <span class="pill">土台をつくる</span>
+      <span class="pill">身体の使い方</span>
+      <span class="pill">股関節から動く</span>
+      <span class="pill">本来の身体の機能</span>
+      <span class="pill">根本改善</span>
+      <span class="pill">再現性</span>
+      <span class="pill">一生ものの身体</span>
+      <span class="pill">自分史上最高の身体</span>
+      <span class="pill">積み重ね</span>
+      <span class="pill">身体と向き合う</span>
+      <span class="pill">身体の感覚を育てる</span>
+      <span class="pill">身体をコントロールする</span>
+      <span class="pill">柔軟性と機能性</span>
+      <span class="pill">日常が楽になる身体</span>
+      <span class="pill">継続できる習慣</span>
+      <span class="pill">正しい順序</span>
+      <span class="pill">身体は何歳からでも変わる</span>
+      <span class="pill">解剖学</span>
     </div>
   </section>
 
-  <!-- 3. Brand Essence -->
+  <!-- 04. ターゲット -->
   <section class="tinted">
-    <h2><span class="num serif">03</span>ブランドの核</h2>
-    <p class="section-lead">スペックノート4章に基づく。ミッション・ビジョンの正式文言は未確定のため創作しない。</p>
+    <h2><span class="num serif">04</span>ターゲット</h2>
+    <p class="section-lead">brand.md Target Audience に基づく。</p>
     <div class="card-grid">
       <div class="card">
-        <h3>一文定義</h3>
-        <p>年齢や運動経験に関係なく、正しい身体の使い方を学んで「しなやかで、強く、美しい身体」を一生ものにするオンラインボディメイククラス。</p>
+        <h3>Primary Audience</h3>
+        <p>30〜50代女性を中心に、身体の硬さ・姿勢・肩こり腰痛に悩む運動初心者〜中級者</p>
       </div>
       <div class="card">
-        <h3>約束する変化</h3>
-        <p>生まれつきをあきらめず、正しい方法で無理なく身体が変わっていく実感（開脚・姿勢・肩こり腰痛の変化・動く楽しさ）。</p>
+        <h3>Growth Target</h3>
+        <p>男性層</p>
       </div>
       <div class="card">
-        <h3>与えたい安心感</h3>
-        <p>静かで上品な環境／煽られない／自分のペースで続けられる／ロードマップがあるから迷わない。</p>
+        <h3>Not For</h3>
+        <p>短期間でなるべく楽に体を変えたい層</p>
       </div>
       <div class="card">
-        <h3>避けるべき誤解</h3>
-        <p>ハードな筋トレ系ジム／派手な美容・ダイエット広告／医療的効果の約束／若い人・上級者向け。</p>
+        <h3>避けたい誤解</h3>
+        <p>ハードな筋トレ系ジム／派手な美容・ダイエット広告／医療的効果の約束／若い人・上級者向けという印象</p>
       </div>
     </div>
+    <h3 class="block-title">Pain Points</h3>
+    <ul class="check-list">
+      <li>身体が硬い</li>
+      <li>頑張っても変わらない</li>
+      <li>年齢のせいだとあきらめかけている</li>
+      <li>ハードな運動は続かない</li>
+    </ul>
+    <h3 class="block-title">Desired Future</h3>
+    <ul class="check-list">
+      <li>しなやかで引き締まった身体</li>
+      <li>痛みなく動ける日常</li>
+      <li>年齢を理由にあきらめない自分</li>
+      <li>年齢を重ねても自分の身体に自信を持てる</li>
+    </ul>
   </section>
 
-  <!-- 4. Color palette -->
+  <!-- 05. カラーパレット（確定） -->
   <section>
-    <h2><span class="num serif">04</span>カラーパレット（推奨案A）</h2>
-    <p class="section-lead">HEXは目視推定・未確定。クライアント確認後に正式値へ更新する。</p>
+    <h2><span class="num serif">05</span>カラーパレット（確定）</h2>
+    <p class="section-lead">クライアント回答（5-4）で確定。濃い〜薄い青・白・黒を軸とした案A（清潔感）と案C（高級感）のMIX。</p>
     <div class="swatch-grid">
+      <div class="swatch">
+        <div class="color-face" style="background:#2E3A4A;"></div>
+        <div class="info">
+          <div class="name">Primary</div>
+          <div class="hex">#2E3A4A</div>
+          <div class="role">見出し・基調・要所の面（ネイビー）</div>
+        </div>
+      </div>
       <div class="swatch">
         <div class="color-face" style="background:#5A6B7A;"></div>
         <div class="info">
-          <div class="name">Primary</div>
+          <div class="name">Primary Light</div>
           <div class="hex">#5A6B7A</div>
-          <div class="role">見出し・基調（スレートブルーグレー）</div>
+          <div class="role">サブ見出し・補助要素・図解（スレートブルーグレー）</div>
         </div>
       </div>
       <div class="swatch">
@@ -581,15 +876,15 @@
         <div class="info">
           <div class="name">Secondary</div>
           <div class="hex">#DCE3E8</div>
-          <div class="role">面・セクション背景（淡ブルーグレー）</div>
+          <div class="role">セクション背景・面（淡いブルーグレー）</div>
         </div>
       </div>
       <div class="swatch">
-        <div class="color-face" style="background:#E8604A;"></div>
+        <div class="color-face" style="background:#F5F7F9;"></div>
         <div class="info">
-          <div class="name">Accent</div>
-          <div class="hex">#E8604A</div>
-          <div class="role">タグ・強調（コーラルレッド）</div>
+          <div class="name">Secondary Light</div>
+          <div class="hex">#F5F7F9</div>
+          <div class="role">カード面・極淡背景</div>
         </div>
       </div>
       <div class="swatch">
@@ -597,80 +892,65 @@
         <div class="info">
           <div class="name">Background</div>
           <div class="hex">#FFFFFF（補助 #FAFAFA）</div>
-          <div class="role">基本背景</div>
+          <div class="role">基本背景。白の面積を最大に</div>
         </div>
       </div>
       <div class="swatch">
-        <div class="color-face" style="background:#333333;"></div>
+        <div class="color-face" style="background:#2B2B2B;"></div>
         <div class="info">
           <div class="name">Text</div>
-          <div class="hex">#333333</div>
-          <div class="role">本文・見出し文字色</div>
+          <div class="hex">#2B2B2B</div>
+          <div class="role">本文・見出しの基本文字色</div>
         </div>
       </div>
       <div class="swatch">
-        <div class="color-face" style="background:#E8604A;"></div>
+        <div class="color-face" style="background:#2E3A4A;"></div>
         <div class="info">
           <div class="name">CTA</div>
-          <div class="hex">#E8604A</div>
-          <div class="role">申し込み導線の強調色</div>
+          <div class="hex">#2E3A4A（ネイビー地 × 白文字）</div>
+          <div class="role">CTAボタン・申し込み導線の強調色</div>
         </div>
       </div>
     </div>
-    <p class="note">※ HEXはすべて目視推定ベースの提案値。CSS由来の厳密値は未確認。</p>
 
-    <div class="plan-label">比較参考：案B（やさしさ強化）</div>
-    <div class="compare-row">
-      <div class="mini-swatch"><div class="face" style="background:#7A8B99;"></div><div class="label">Primary<br>#7A8B99</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#F3E9E4;"></div><div class="label">Secondary<br>#F3E9E4</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#E99A8B;"></div><div class="label">Accent<br>#E99A8B</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#FDFBFA; border:1px solid #eee;"></div><div class="label">Background<br>#FDFBFA</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#E07A63;"></div><div class="label">CTA<br>#E07A63</div></div>
-    </div>
-
-    <div class="plan-label">比較参考：案C（上品さ強化）</div>
-    <div class="compare-row">
-      <div class="mini-swatch"><div class="face" style="background:#2E3A4A;"></div><div class="label">Primary<br>#2E3A4A</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#D9D3C9;"></div><div class="label">Secondary<br>#D9D3C9</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#B89B5E;"></div><div class="label">Accent<br>#B89B5E</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#FBFAF8; border:1px solid #eee;"></div><div class="label">Background<br>#FBFAF8</div></div>
-      <div class="mini-swatch"><div class="face" style="background:#2E3A4A;"></div><div class="label">CTA<br>#2E3A4A</div></div>
+    <p class="avoid-label">Avoid Colors</p>
+    <div class="avoid-note">
+      ピンク／ミント／イエロー／オレンジ／赤全般・原色／蛍光色・派手なスポーツカラー（強いレッド／ブルーの組み合わせ等）は使用しない。
     </div>
   </section>
 
-  <!-- 5. Color usage -->
+  <!-- 06. カラー使用例 -->
   <section class="tinted">
-    <h2><span class="num serif">05</span>カラー使用例</h2>
-    <p class="section-lead">白の面積を最大にし、コーラルは面積5%以内に抑える。</p>
+    <h2><span class="num serif">06</span>カラー使用例</h2>
+    <p class="section-lead">白の面積を最大にし、ネイビーは要所（見出し・CTA）に絞って使う。</p>
 
     <div class="example-box tinted-demo">
-      淡ブルーグレー背景セクションの見本（Secondary #DCE3E8を面で使用）
+      セクション背景の見本（Secondary #DCE3E8 を面で使用）
     </div>
 
     <div class="example-box">
       <a class="cta-button" href="#">申し込みへ進む</a>
-      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">コーラルCTAボタンの見本（Accent/CTA #E8604A）</p>
+      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">CTAボタンの見本（Primary/CTA #2E3A4A・ネイビー地×白文字）</p>
     </div>
 
     <div class="example-box">
       <span class="pill">開脚レベル1</span>
       <span class="pill" style="margin-left:8px;">60分</span>
-      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">アウトラインタグの見本（会員サイトのタグデザインに準拠）</p>
+      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">タグの見本（Primary色の文字・淡い面のみで構成し、枠線は使わない）</p>
     </div>
 
     <p class="section-lead" style="border:none; padding-bottom:0; margin-bottom:8px;">使用比率の目安</p>
     <div class="ratio-bar">
       <span class="ratio-white">白 70%</span>
-      <span class="ratio-secondary">ブルーグレー 20%</span>
-      <span class="ratio-slate">スレート 5%</span>
-      <span class="ratio-coral">コーラル 5%以内</span>
+      <span class="ratio-secondary">淡いブルーグレー 20%</span>
+      <span class="ratio-primary">ネイビー 10%以内</span>
     </div>
   </section>
 
-  <!-- 6. Typography -->
+  <!-- 07. タイポグラフィ -->
   <section>
-    <h2><span class="num serif">06</span>タイポグラフィ</h2>
-    <p class="section-lead">正式書体名は未確定。クライアント確認中（CLIENT_INPUT_REQUIRED）。</p>
+    <h2><span class="num serif">07</span>タイポグラフィ</h2>
+    <p class="section-lead">正式書体名の指定はなし（クライアント確認済み）。同系統の書体から選定可。</p>
     <div class="type-sample">
       <div class="label">英字見出し（セリフ体）</div>
       <div class="en-heading serif">Flexible Bodymake</div>
@@ -680,132 +960,210 @@
       <div class="jp-heading">しなやかで、強く、美しい身体へ</div>
     </div>
     <div class="type-sample">
-      <div class="label">日本語本文（ゴシック）</div>
-      <div class="jp-body">身体は、生まれつきではなく"正しい方法"で変えられます。柔軟性×筋力×身体の使い方を体系的に学び、無理なく続けられるペースで、あなた史上最高の体を目指します。</div>
+      <div class="label">日本語本文（ゴシック・読みやすさ優先）</div>
+      <div class="jp-body">身体は本来もっと自由に動ける。柔軟性×筋力×身体の使い方を体系的に学び、無理なく続けられるペースで、自分史上最高の身体を目指します。</div>
     </div>
-    <p class="note">強調ルール：太字より色・サイズ・余白で強調する。1コンテンツ内で強調ポイントは絞る。</p>
+    <div class="type-sample">
+      <div class="label">数字（出典のある数字のみ・装飾を抑えたシンプルな表示）</div>
+      <div class="num-display serif">1,500<span style="font-size:16px; color:var(--text-light);">名</span></div>
+      <p style="font-size:12px; color:var(--text-light); margin:8px 0 0;">累計会員数突破（出典：Trust／数字の使用ルールは10章参照）</p>
+    </div>
+    <p class="note">強調ルール：太字による強調より、色・サイズ・余白で強調する。多用を避け、1コンテンツ内で強調ポイントを絞る。</p>
   </section>
 
-  <!-- 7. Photography direction -->
+  <!-- 08. 写真・ビジュアルの方向性 -->
   <section class="tinted">
-    <h2><span class="num serif">07</span>写真・ビジュアルの方向性</h2>
-    <p class="section-lead">写真は使用せず、テキストとスタイルで方向性を表現する。</p>
+    <h2><span class="num serif">08</span>写真・ビジュアルの方向性</h2>
+    <p class="section-lead">Overall Mood：上品・清潔感・静けさ・誠実さ・高級感。白・ネイビー・淡いブルーグレー・広余白・低彩度写真の世界観に統一する。</p>
     <div class="photo-compare">
       <div class="photo-box photo-ok">
         <span class="mark serif">OK</span>
-        低彩度・明るめ・自然光・青灰トーン・静的なポーズ
+        低彩度・明るめ・自然光・青灰がかったグレーディング・白系の服装・身体のラインや姿勢の美しさが伝わるビジュアル
       </div>
       <div class="photo-box photo-ng">
         <span class="mark serif">NG</span>
-        高彩度・ハードな筋トレ演出・ビフォーアフター煽り
+        ゴリゴリ筋トレ感・派手なスポーツ感の強い写真や配色・美容広告/ダイエット広告的な演出・医療的効果を示唆するビフォーアフター強調
       </div>
     </div>
+    <h3 class="block-title">図解の方向性</h3>
+    <p style="font-size:14px; margin:0;">ロードマップ・STEP構成など、体系立てて見せる図解を優先する。装飾を抑え、情報の順序が伝わることを優先する。</p>
+    <h3 class="block-title">Decoration</h3>
+    <p style="font-size:14px; margin:0;">装飾は最小限。強調は色の濃淡（ネイビー⇔淡いブルーグレー⇔白）と余白で作る。タグ・CTAもPrimary（ネイビー）を絞って使う程度に留める。</p>
   </section>
 
-  <!-- 8. Spacing / Layout -->
+  <!-- 09. 余白・レイアウト／媒体別ルール -->
   <section>
-    <h2><span class="num serif">08</span>余白・レイアウトの方向性</h2>
-    <p class="section-lead">会員サイトの世界観（広い余白・枠線を使わないカード区切り）に統一する。</p>
+    <h2><span class="num serif">09</span>余白・レイアウト／媒体別ルール</h2>
+    <p class="section-lead">Spacing：余白は広めに取る。カード区切りは余白のみで表現し、枠線は使わない。</p>
     <div class="card-grid">
       <div class="card">
-        <h3>余白</h3>
-        <p>要素間の余白を広く取り、詰め込みすぎない。静けさと上品さを優先する。</p>
+        <h3>LP</h3>
+        <p>白背景基調、セクションごとに淡いブルーグレーの面を使い分ける。余白を広く取り、情報を詰め込みすぎない。CTAは「申し込みへ進む」を基本形にし、下部で再掲する。</p>
       </div>
       <div class="card">
-        <h3>区切り方</h3>
-        <p>カードの区切りは余白のみで表現し、枠線は使わない。</p>
+        <h3>MOSH Page</h3>
+        <p>MOSH標準UIの制約を踏まえ、ブランド色は見出し・強調要素に限定して適用する。価格・実績・CTAは誠実にシンプルに配置する。</p>
+      </div>
+      <div class="card">
+        <h3>Slide</h3>
+        <p>白＋淡いブルーグレーの2色構成を基本とする。表紙などここぞという箇所ではPrimary（ネイビー）を面で使ってもよい。装飾を減らし、図解・ロードマップの伝達を優先する。</p>
+      </div>
+      <div class="card">
+        <h3>Thumbnail</h3>
+        <p>会員サイトの2パターンに準拠する。パターンA：単色背景（グレー系）＋白抜きタイポ＋英字セリフ体サブタイトル。パターンB：低彩度の人物写真＋大きな白ゴシック日本語タイトル。上記2パターン以外の新規デザインを安易に増やさない。</p>
+      </div>
+      <div class="card">
+        <h3>SNS</h3>
+        <p>白またはSecondary背景を基調とする。Primary（ネイビー）はロゴ・タグ相当の要素にのみ使用する。煽り文言・過度な装飾のサムネ文言は避ける。</p>
+      </div>
+      <div class="card">
+        <h3>Announcement Image</h3>
+        <p>会員サイトのトーン（上品・静か）を維持する。告知内容は誠実に、誇張表現を避ける。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title">価格プラン表記（MOSH Page）</h3>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="plan-name">月額プラン</div>
+        <div class="price serif">¥8,000<span style="font-size:14px;">／月</span></div>
+        <div class="price-sub">いつでも始められるスタンダードプラン</div>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">年間プラン</div>
+        <div class="price serif">¥88,000<span style="font-size:14px;">（税込）／年</span></div>
+        <div class="price-sub">1か月分無料・1日あたり約¥241</div>
       </div>
     </div>
   </section>
 
-  <!-- 9. Copy tone -->
+  <!-- 10. コピーのトーン -->
   <section class="tinted">
-    <h2><span class="num serif">09</span>コピーのトーン</h2>
-    <p class="section-lead">です・ます調。落ち着いた説得型。煽らない。感嘆符は1コンテンツ1回まで。</p>
-    <table class="tone-table">
-      <tr><th>推奨語</th><th>禁止語</th></tr>
-      <tr><td>しなやか／整える／正しく使う</td><td>痩せる／治る／必ず変わる</td></tr>
-      <tr><td>無理なく続ける／一生使える身体</td><td>絶対／激変／劇的</td></tr>
-      <tr><td>年齢を理由に諦めない</td><td>〇〇するだけ</td></tr>
-      <tr><td>あなた史上最高の体へ</td><td>医療的効果の断定</td></tr>
-    </table>
-    <div class="headline-compare">
-      <div class="headline-good">
-        <span class="tag">良い例</span>
-        身体は、生まれつきではなく"正しい方法"で変えられます。
-      </div>
-      <div class="headline-bad">
-        <span class="tag">悪い例</span>
-        3ヶ月で必ず激変！誰でも絶対に痩せられるプログラム！
-      </div>
+    <h2><span class="num serif">10</span>コピーのトーン</h2>
+    <p class="section-lead">Basic Tone：です・ます調。落ち着いた説得型。煽らない。感嘆符は1コンテンツ1回まで。</p>
+
+    <div class="example-box">
+      <span style="font-size:11px; color:var(--text-light); display:block; margin-bottom:8px;">Recommended Wordsの代表例</span>
+      <span class="pill">自分史上最高の身体</span>
+      <p style="font-size:12px; color:var(--text-light); margin:12px 0 0;">推奨語の全リストは03章「ブランドキーワード」を参照。</p>
     </div>
+
+    <h3 class="block-title">Copywriting Rules</h3>
+    <table class="tone-table">
+      <tr><th>項目</th><th>内容</th></tr>
+      <tr><td>Main Appeal</td><td>柔軟性 × 筋力 × 身体の使い方の体系（ロードマップ）で、正しい方法で身体を変えられることを訴求する。「解剖学に基づく正しい身体の使い方」「根本改善」を中心語彙に据える。</td></tr>
+      <tr><td>Empathy</td><td>「身体が硬いから仕方ない」「頑張っているのに変わらない」という悩みに寄り添う。悩みを否定せず、共感してから提案する構成にする。</td></tr>
+      <tr><td>Transformation</td><td>Before/Afterは誠実に描写し、断定的な結果保証はしない。実例ベースで語る（開脚ができるようになった／姿勢が変わった／肩こり腰痛が改善した／身体を動かすことが楽しくなった）。</td></tr>
+      <tr><td>Trust</td><td>実績数字は出典があるもののみ使用する（累計会員数1,500名突破／累計指導実績2,000名以上／トレーナー歴約10年／RYT500 等）。</td></tr>
+      <tr><td>Avoid Hype</td><td>煽り表現・限界突破系の言葉、「今すぐ」「残りわずか」等の焦らせる訴求はしない。</td></tr>
+    </table>
+
+    <h3 class="block-title">Avoid Words</h3>
+    <ul class="avoid-word-list">
+      <li>痩せる</li>
+      <li>治る</li>
+      <li>必ず変わる</li>
+      <li>絶対</li>
+      <li>誰でも絶対</li>
+      <li>激変</li>
+      <li>劇的</li>
+      <li>劇的変化</li>
+      <li>たった○日で</li>
+      <li>〇〇するだけ</li>
+      <li>追い込む</li>
+      <li>限界突破</li>
+      <li>医療的効果の断定</li>
+    </ul>
   </section>
 
-  <!-- 10. CTA -->
+  <!-- 11. CTA例 -->
   <section>
-    <h2><span class="num serif">10</span>CTA例</h2>
-    <p class="section-lead">押し売り文言は使わない。安心を与える補足文を添える。</p>
+    <h2><span class="num serif">11</span>CTA例</h2>
+    <p class="section-lead">基本形は「申し込みへ進む」。押し売り文言は使わず、安心を与える補足文を添える。</p>
     <div class="example-box">
       <a class="cta-button" href="#">申し込みへ進む</a>
       <p style="font-size:13px; color:var(--text-light); margin-top:14px;">補足文例：まずは自分のペースで始められます。</p>
     </div>
+    <p class="note">「今すぐ！」「残りわずか！」などの押し売り・焦らせる文言は使わない。CTA周辺の装飾も派手にしすぎず、Primary面積は目安10%以内を維持する。</p>
   </section>
 
-  <!-- 11. Do/Don't -->
+  <!-- 12. Do / Don't -->
   <section class="tinted">
-    <h2><span class="num serif">11</span>Do / Don't</h2>
+    <h2><span class="num serif">12</span>Do / Don't</h2>
     <div class="dodont-grid">
       <div class="dodont-col do">
         <h3>Do</h3>
         <ul>
-          <li>です・ます調で落ち着いた誠実なトーンを保つ</li>
-          <li>白背景を基調に、淡ブルーグレーを面で使う</li>
-          <li>Accent/CTAのコーラルは面積5%以内に抑える</li>
+          <li>です・ます調で、落ち着いた誠実なトーンを保つ</li>
+          <li>白背景を基調に、淡いブルーグレーを面で使う</li>
+          <li>Primary（ネイビー）・CTAは目安10%以内に抑える</li>
           <li>実績数字は出典のあるもののみ使用する</li>
           <li>余白を広く取り、静かな世界観を維持する</li>
+          <li>Before/Afterは誠実に、実例ベースで描写する</li>
         </ul>
       </div>
       <div class="dodont-col dont">
         <h3>Don't</h3>
         <ul>
-          <li>「痩せる」「必ず変わる」等の断定・医療的表現を使わない</li>
+          <li>「痩せる」「治る」「必ず変わる」「たった○日で」「誰でも絶対」「劇的変化」等の断定的・医療的表現、過度な煽り表現を使わない</li>
           <li>ハードな筋トレ感・派手な美容広告感を出さない</li>
           <li>感嘆符を1コンテンツに2回以上使わない</li>
           <li>押し売り・煽りのCTA文言を使わない</li>
-          <li>ミッション・ビジョン等の正式文言を未確認のまま創作しない</li>
+          <li>出典のない実績数字を使わない</li>
+          <li>ミッション・ビジョン・コンセプトは確定文言のみを使用する（改変・要約での引用も避ける）</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 12. Client input required -->
+  <!-- 13. メディア・参考情報 -->
   <section>
-    <h2><span class="num serif">12</span>クライアント確認が必要な項目</h2>
-    <p class="section-lead">以下は未確定。確認が取れ次第、本ガイドを更新する。</p>
-    <ol class="client-list">
-      <li>ブランド名の正式表記（英字/カナ/略称FBCの扱い）</li>
-      <li>ターゲット顧客の確定（「30〜50代女性中心」仮説の確認）</li>
-      <li>ブランドコンセプト・ミッション・ビジョンの正式文言</li>
-      <li>ブランドカラーの希望／NGカラー／現会員サイト色の満足度</li>
-      <li>フォント指定（英字セリフ体・日本語ゴシックの正式書体名）</li>
-      <li>ロゴの有無（炎アイコンが正式ロゴか）・ロゴデータの有無</li>
-      <li>写真の使用ルール／使ってよい写真・使いたくない写真</li>
-      <li>NG表現／医療・美容・ダイエット表現で避けたいこと</li>
-    </ol>
-    <div class="guide-link">詳細は client-questionnaire.md へ（全18項目を掲載）</div>
+    <h2><span class="num serif">13</span>メディア・参考情報</h2>
+    <p class="section-lead">SNS Priority・Reference Brands・表記ルールに基づく。</p>
+
+    <h3 class="block-title">SNS優先度</h3>
+    <div class="pill-list" style="justify-content:flex-start;">
+      <span class="pill">1. Instagram</span>
+      <span class="pill">2. YouTube</span>
+      <span class="pill">3. X</span>
+      <span class="pill">4. TikTok</span>
+    </div>
+
+    <h3 class="block-title">参考ブランド・競合</h3>
+    <div class="pill-list" style="justify-content:flex-start;">
+      <span class="pill">Sachiトレ</span>
+      <span class="pill">ユミコア</span>
+      <span class="pill">森拓郎</span>
+    </div>
+
+    <h3 class="block-title">表記ルール</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h3>講師名の表記</h3>
+        <p>基本表記はTaichi（LP・スライド等）。Discord内は認定講師を含め全員カタカナ表記（例：タイチ）。画像・文章の雰囲気に合わせて「Taichi／田中汰一／タイチ」を使い分ける。</p>
+      </div>
+      <div class="card">
+        <h3>ロゴに関する注意</h3>
+        <p>正式ロゴデータは現状なし。会員サイトヘッダーの炎アイコンはMOSHのUIであり、FBCのロゴではない（誤用注意）。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title">Customer Voice（一次資料）</h3>
+    <p style="font-size:13px;"><a href="https://drive.google.com/drive/folders/1AR491D0Sp2ZCMm4AoQ-1ZY9_xfO1n3_2?usp=sharing" target="_blank" rel="noopener" style="color:var(--primary);">Google Driveフォルダ（顧客の声）</a></p>
   </section>
 
 </div>
 
 <footer>
   <div class="wrap">
-    <p><strong>出典</strong></p>
+    <p class="footer-title">出典</p>
     <ul>
       <li>公開LP: <a href="https://mosh.jp/public/landing-pages/01d2253a-b34c-416b-8292-0452ba4f33d6" target="_blank" rel="noopener">https://mosh.jp/public/landing-pages/01d2253a-b34c-416b-8292-0452ba4f33d6</a></li>
       <li>商品ページ: <a href="https://mosh.jp/products/443f90e3-58b1-4f7d-9d9f-19b5cff6e47c" target="_blank" rel="noopener">https://mosh.jp/products/443f90e3-58b1-4f7d-9d9f-19b5cff6e47c</a></li>
       <li>会員サイトスクリーンショット: reference/referencemosh-membership-site.png</li>
+      <li>FBCブランド確認シート回答（2026-07-24反映）</li>
     </ul>
-    <p class="footnote">※ LP本体は幅750pxの縦長画像14枚の羅列で構成されており、テキストDOMが存在しないため文言そのものは未検証。会員サイト・カラーコードはすべてスクリーンショットからの目視推定。</p>
+    <p class="footnote">※ 公開LP本体は幅750pxの縦長画像の羅列で構成されており、テキストDOMを持たないため、文言はテキスト取得可能な商品ページ・会員サイト・クライアント回答を出典とする。</p>
   </div>
 </footer>
 
