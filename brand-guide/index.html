@@ -11,6 +11,7 @@
     --primary-light: #5A6B7A;
     --secondary: #DCE3E8;
     --secondary-light: #F5F7F9;
+    --accent: #E8604A;
     --bg: #FFFFFF;
     --bg-sub: #FAFAFA;
     --text: #2B2B2B;
@@ -148,7 +149,7 @@
   .pill {
     display: inline-block;
     padding: 8px 18px;
-    color: var(--primary);
+    color: var(--accent);
     background: var(--secondary-light);
     border-radius: 999px;
     font-size: 13px;
@@ -372,7 +373,8 @@
 
   .ratio-white { background: #FFFFFF; flex: 70; color: var(--text-light); }
   .ratio-secondary { background: var(--secondary); flex: 20; color: var(--primary); }
-  .ratio-primary { background: var(--primary); flex: 10; color: #fff; }
+  .ratio-primary { background: var(--primary); flex: 8; color: #fff; }
+  .ratio-accent { background: var(--accent); flex: 2; color: #fff; }
 
   /* Typography */
   .type-sample {
@@ -853,7 +855,7 @@
   <!-- 05. カラーパレット（確定） -->
   <section>
     <h2><span class="num serif">05</span>カラーパレット（確定）</h2>
-    <p class="section-lead">クライアント回答（5-4）で確定。濃い〜薄い青・白・黒を軸とした案A（清潔感）と案C（高級感）のMIX。</p>
+    <p class="section-lead">クライアント回答（5-4）で確定。濃い〜薄い青・白・黒を軸とした案A（清潔感）と案C（高級感）のMIX。加えて、CTAボタンやタグなど「ここぞ」の差し色としてコーラルレッド（旧案Aの色）をアクセントに採用。</p>
     <div class="swatch-grid">
       <div class="swatch">
         <div class="color-face" style="background:#2E3A4A;"></div>
@@ -911,11 +913,19 @@
           <div class="role">CTAボタン・申し込み導線の強調色</div>
         </div>
       </div>
+      <div class="swatch">
+        <div class="color-face" style="background:#E8604A;"></div>
+        <div class="info">
+          <div class="name">Accent</div>
+          <div class="hex">#E8604A</div>
+          <div class="role">タグ・見出し強調など「ここぞ」の差し色。面で使わずごく少量に絞る</div>
+        </div>
+      </div>
     </div>
 
     <p class="avoid-label">Avoid Colors</p>
     <div class="avoid-note">
-      ピンク／ミント／イエロー／オレンジ／赤全般・原色／蛍光色・派手なスポーツカラー（強いレッド／ブルーの組み合わせ等）は使用しない。
+      ピンク／ミント／イエロー／オレンジ・原色／蛍光色・派手なスポーツカラー（強いレッド／ブルーの組み合わせ等）は使用しない。
     </div>
   </section>
 
@@ -936,14 +946,15 @@
     <div class="example-box">
       <span class="pill">開脚レベル1</span>
       <span class="pill" style="margin-left:8px;">60分</span>
-      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">タグの見本（Primary色の文字・淡い面のみで構成し、枠線は使わない）</p>
+      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">タグの見本（Accent色の文字・淡い面のみで構成し、枠線は使わない）</p>
     </div>
 
     <p class="section-lead" style="border:none; padding-bottom:0; margin-bottom:8px;">使用比率の目安</p>
     <div class="ratio-bar">
       <span class="ratio-white">白 70%</span>
       <span class="ratio-secondary">淡いブルーグレー 20%</span>
-      <span class="ratio-primary">ネイビー 10%以内</span>
+      <span class="ratio-primary">ネイビー 8%程度</span>
+      <span class="ratio-accent">コーラル 2%以内</span>
     </div>
   </section>
 
