@@ -11,7 +11,7 @@
     --primary-light: #5A6B7A;
     --secondary: #DCE3E8;
     --secondary-light: #F5F7F9;
-    --accent: #E8604A;
+    --accent: #D71345;
     --bg: #FFFFFF;
     --bg-sub: #FAFAFA;
     --text: #2B2B2B;
@@ -149,8 +149,17 @@
   .pill {
     display: inline-block;
     padding: 8px 18px;
-    color: var(--accent);
+    color: var(--primary);
     background: var(--secondary-light);
+    border-radius: 999px;
+    font-size: 13px;
+  }
+
+  .pill-accent {
+    display: inline-block;
+    padding: 8px 18px;
+    color: #FFFFFF;
+    background: var(--accent);
     border-radius: 999px;
     font-size: 13px;
   }
@@ -372,9 +381,9 @@
   }
 
   .ratio-white { background: #FFFFFF; flex: 70; color: var(--text-light); }
-  .ratio-secondary { background: var(--secondary); flex: 20; color: var(--primary); }
-  .ratio-primary { background: var(--primary); flex: 8; color: #fff; }
-  .ratio-accent { background: var(--accent); flex: 2; color: #fff; }
+  .ratio-secondary { background: var(--secondary); flex: 18; color: var(--primary); }
+  .ratio-primary { background: var(--primary); flex: 10; color: #fff; }
+  .ratio-accent { background: var(--accent); flex: 2; }
 
   /* Typography */
   .type-sample {
@@ -855,7 +864,7 @@
   <!-- 05. カラーパレット（確定） -->
   <section>
     <h2><span class="num serif">05</span>カラーパレット（確定）</h2>
-    <p class="section-lead">クライアント回答（5-4）で確定。濃い〜薄い青・白・黒を軸とした案A（清潔感）と案C（高級感）のMIX。加えて、CTAボタンやタグなど「ここぞ」の差し色としてコーラルレッド（旧案Aの色）をアクセントに採用。</p>
+    <p class="section-lead">クライアント回答（5-4）で確定。濃い〜薄い青・白・黒を軸とした案A（清潔感）と案C（高級感）のMIX。</p>
     <div class="swatch-grid">
       <div class="swatch">
         <div class="color-face" style="background:#2E3A4A;"></div>
@@ -914,14 +923,16 @@
         </div>
       </div>
       <div class="swatch">
-        <div class="color-face" style="background:#E8604A;"></div>
+        <div class="color-face" style="background:#D71345;"></div>
         <div class="info">
           <div class="name">Accent</div>
-          <div class="hex">#E8604A</div>
-          <div class="role">タグ・見出し強調など「ここぞ」の差し色。面で使わずごく少量に絞る</div>
+          <div class="hex">#D71345（クリムゾンレッド）</div>
+          <div class="role">タグ・見出し強調の差し色（クライアント指定）</div>
         </div>
       </div>
     </div>
+
+    <p class="note">Accentは彩度が高いため（S値目安：Primary/Secondary 20%前後に対しAccentは84%）、面積を目安2%以内に厳守する。ネイビーと直接隣接する文字色・背景色としては使わない（コントラスト比 約2.2:1）。白または淡いブルーグレーを必ず挟む。</p>
 
     <p class="avoid-label">Avoid Colors</p>
     <div class="avoid-note">
@@ -932,7 +943,7 @@
   <!-- 06. カラー使用例 -->
   <section class="tinted">
     <h2><span class="num serif">06</span>カラー使用例</h2>
-    <p class="section-lead">白の面積を最大にし、ネイビーは要所（見出し・CTA）に絞って使う。</p>
+    <p class="section-lead">白の面積を最大にし、ネイビーは要所（見出し・CTA）に絞って使う。Accentはタグなど「ここぞ」の1点のみ。</p>
 
     <div class="example-box tinted-demo">
       セクション背景の見本（Secondary #DCE3E8 を面で使用）
@@ -944,18 +955,23 @@
     </div>
 
     <div class="example-box">
-      <span class="pill">開脚レベル1</span>
-      <span class="pill" style="margin-left:8px;">60分</span>
-      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">タグの見本（Accent色の文字・淡い面のみで構成し、枠線は使わない）</p>
+      <span class="pill">60分</span>
+      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">通常のタグの見本（Primary色の文字・淡い面のみで構成し、枠線は使わない）</p>
+    </div>
+
+    <div class="example-box">
+      <span class="pill-accent">開脚レベル1</span>
+      <p style="font-size:13px; color:var(--text-light); margin-top:12px;">Accentタグの見本（クリムゾンレッド地×白文字。「ここぞ」という1点のみに使う）</p>
     </div>
 
     <p class="section-lead" style="border:none; padding-bottom:0; margin-bottom:8px;">使用比率の目安</p>
     <div class="ratio-bar">
       <span class="ratio-white">白 70%</span>
-      <span class="ratio-secondary">淡いブルーグレー 20%</span>
-      <span class="ratio-primary">ネイビー 8%程度</span>
-      <span class="ratio-accent">コーラル 2%以内</span>
+      <span class="ratio-secondary">淡いブルーグレー 18%</span>
+      <span class="ratio-primary">ネイビー 10%</span>
+      <span class="ratio-accent"></span>
     </div>
+    <p class="note">Accentは2%以内。比率バー上では帯が細すぎるため文字を省略（右端の赤い帯）。</p>
   </section>
 
   <!-- 07. タイポグラフィ -->
@@ -999,7 +1015,7 @@
     <h3 class="block-title">図解の方向性</h3>
     <p style="font-size:14px; margin:0;">ロードマップ・STEP構成など、体系立てて見せる図解を優先する。装飾を抑え、情報の順序が伝わることを優先する。</p>
     <h3 class="block-title">Decoration</h3>
-    <p style="font-size:14px; margin:0;">装飾は最小限。強調は基本的に色の濃淡（ネイビー⇔淡いブルーグレー⇔白）と余白で作る。タグや見出しなど「ここぞ」という強調ポイントにはAccent（コーラルレッド）を面積を絞って使ってよい。CTAはPrimary（ネイビー）のまま。</p>
+    <p style="font-size:14px; margin:0;">装飾は最小限。強調は基本的に色の濃淡（ネイビー⇔淡いブルーグレー⇔白）と余白で作る。タグや見出しなど「ここぞ」という強調ポイントには、Accent（クリムゾンレッド）を面積を絞って使ってよい。CTAはPrimary（ネイビー）のまま。</p>
   </section>
 
   <!-- 09. 余白・レイアウト／媒体別ルール -->
@@ -1108,6 +1124,7 @@
           <li>です・ます調で、落ち着いた誠実なトーンを保つ</li>
           <li>白背景を基調に、淡いブルーグレーを面で使う</li>
           <li>Primary（ネイビー）・CTAは目安10%以内に抑える</li>
+          <li>Accent（クリムゾンレッド）はタグ等ごく小さな面積のみ（目安2%以内）。ネイビーと直接隣接させない</li>
           <li>実績数字は出典のあるもののみ使用する</li>
           <li>余白を広く取り、静かな世界観を維持する</li>
           <li>Before/Afterは誠実に、実例ベースで描写する</li>
