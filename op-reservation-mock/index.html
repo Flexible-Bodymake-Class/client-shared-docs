@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>オンラインパーソナルレッスン 予約システム｜ご提案モック</title>
+<style>
+  :root {
+    --bg: #F7FAFC;
+    --paper: #FFFFFF;
+    --mist: #EEF7FB;
+    --sky-pale: #DCEEF8;
+    --navy: #0D3157;
+    --slate: #3D718A;
+    --sky: #3E95C9;
+    --aqua: #B8DAE9;
+    --crimson: #D71345;
+    --ink: #232B30;
+    --ink-strong: #1F292E;
+    --ink-soft: #4D5B63;
+    --rule: #D9E7EF;
+
+    --display: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+    --jp: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+
+    --shell: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--jp);
+    font-size: 16px;
+    line-height: 1.85;
+    font-feature-settings: "palt" 1;
+  }
+
+  .shell {
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .eyebrow {
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 18px;
+  }
+
+  h1, h2, h3 { font-weight: 700; letter-spacing: .02em; line-height: 1.45; margin: 0; }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .masthead .shell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 15px;
+    letter-spacing: .12em;
+    color: var(--navy);
+  }
+  .stamp {
+    font-size: 12px;
+    letter-spacing: .16em;
+    color: var(--crimson);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+
+  /* ---------- hero ---------- */
+
+  .hero { padding: 76px 0 8px; }
+  .hero .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 352px;
+    gap: 64px;
+    align-items: start;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    color: var(--ink-strong);
+    margin-bottom: 26px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+    max-width: 34em;
+  }
+  .hero .kicker {
+    color: var(--navy);
+    border-left: 3px solid var(--sky);
+    padding-left: 16px;
+    font-size: 16px;
+    max-width: 30em;
+  }
+
+  /* ---------- phone ---------- */
+
+  .stage { position: sticky; top: 28px; }
+
+  .phone {
+    width: 352px;
+    border-radius: 38px;
+    background: var(--navy);
+    padding: 12px;
+    box-shadow: 0 26px 60px -30px rgba(13, 49, 87, .55);
+  }
+  .phone-screen {
+    position: relative;
+    height: 640px;
+    border-radius: 28px;
+    background: var(--paper);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen { display: none; flex-direction: column; height: 100%; }
+  .screen.is-active { display: flex; animation: rise .26s ease-out both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .screen-bar {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 18px;
+    font-size: 13px;
+    letter-spacing: .06em;
+    flex: none;
+  }
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 18px 22px;
+  }
+  .screen-foot {
+    flex: none;
+    padding: 14px 18px 20px;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  /* talk screen */
+  .talk { background: var(--sky-pale); }
+  .bubble {
+    background: var(--paper);
+    border-radius: 4px 16px 16px 16px;
+    padding: 13px 15px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+    max-width: 84%;
+  }
+  .talk-time { font-size: 11px; color: var(--slate); margin: 6px 0 0 4px; }
+  .richmenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border-top: 1px solid var(--rule);
+    flex: none;
+  }
+  .richmenu button {
+    font-family: inherit;
+    border: none;
+    background: var(--paper);
+    color: var(--slate);
+    font-size: 13px;
+    padding: 20px 8px;
+    cursor: pointer;
+  }
+  .richmenu button.is-primary { background: var(--navy); color: #fff; }
+  .richmenu button:disabled { color: #9FB1BD; cursor: default; }
+
+  .tap-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--slate);
+    padding: 10px 0 0;
+  }
+  .tap-hint span {
+    display: inline-block;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+
+  /* booking screen */
+  .whoami {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--mist);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--sky-pale);
+    color: var(--navy);
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .whoami strong { display: block; font-size: 15px; color: var(--ink-strong); font-weight: 700; }
+  .whoami small { display: block; font-size: 11px; color: var(--slate); letter-spacing: .04em; }
+
+  .field-label {
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: var(--slate);
+    margin: 0 0 10px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chip {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 9px 15px;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .slot-list { display: grid; gap: 8px; margin-bottom: 8px; }
+  .slot {
+    font-family: inherit;
+    text-align: left;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 13px 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .slot em { font-style: normal; font-size: 12px; color: var(--slate); }
+  .slot[aria-pressed="true"] { border-color: var(--navy); background: var(--mist); }
+  .slot[aria-pressed="true"] em { color: var(--navy); }
+
+  .primary-btn {
+    font-family: inherit;
+    width: 100%;
+    min-height: 50px;
+    font-size: 16px;
+    color: #fff;
+    background: var(--navy);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .primary-btn:disabled { background: #A9BAC6; cursor: default; }
+  .ghost-btn {
+    font-family: inherit;
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--slate);
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  /* confirm screen */
+  .receipt { border-top: 1px solid var(--rule); margin-top: 4px; }
+  .receipt div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .receipt dt { color: var(--slate); font-size: 12px; letter-spacing: .08em; }
+  .receipt dd { margin: 0; color: var(--ink-strong); text-align: right; }
+
+  .receipt-note { font-size: 12px; color: var(--slate); margin: 16px 0 0; }
+
+  /* done screen */
+  .done-mark { display: block; margin: 12px auto 18px; }
+  .done-title { text-align: center; font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .done-when { text-align: center; font-size: 14px; color: var(--ink-soft); margin: 0 0 24px; }
+  .push-label {
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--slate);
+    text-align: center;
+    margin: 0 0 10px;
+  }
+  .push {
+    background: var(--sky-pale);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .push .bubble { max-width: 100%; font-size: 13px; }
+  .push .bubble a { color: var(--sky); word-break: break-all; }
+
+  .steps {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .steps i {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--rule);
+    display: block;
+  }
+  .steps i.is-on { background: var(--navy); }
+  .restart {
+    display: block;
+    margin: 12px auto 0;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--slate);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- sections ---------- */
+
+  section { padding: 84px 0; }
+  .section-head { margin-bottom: 40px; max-width: 44em; }
+  .section-head h2 { font-size: clamp(22px, 2.4vw, 28px); color: var(--ink-strong); }
+  .section-head p { color: var(--ink-soft); margin: 14px 0 0; }
+
+  .compare { display: grid; gap: 18px; }
+  .band { border-radius: 14px; padding: 30px 32px; }
+  .band h3 { font-size: 17px; margin-bottom: 16px; }
+  .band ul { margin: 0; padding-left: 1.15em; }
+  .band li { margin-bottom: 7px; }
+  .band li:last-child { margin-bottom: 0; }
+
+  .band-now { background: var(--mist); color: var(--ink-soft); }
+  .band-now h3 { color: var(--ink-strong); }
+
+  .band-next { background: var(--navy); color: #E4EEF5; }
+  .band-next h3 { color: #fff; }
+  .band-next strong { color: #fff; font-weight: 700; }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .flow-step {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 28px 26px;
+  }
+  .flow-step .no {
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: .18em;
+    color: var(--slate);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .flow-step h3 { font-size: 16px; color: var(--navy); margin-bottom: 10px; }
+  .flow-step p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .flow-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--sky);
+  }
+
+  .asks { border-top: 1px solid var(--rule); }
+  .ask {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .ask .tag {
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--crimson);
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    padding: 2px 8px;
+    justify-self: start;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+  .ask h3 { font-size: 16px; color: var(--ink-strong); margin-bottom: 6px; }
+  .ask p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 34px 0 60px;
+  }
+  footer p { margin: 0 0 6px; font-size: 13px; color: var(--slate); }
+  footer .name { font-family: var(--display); letter-spacing: .12em; color: var(--navy); font-size: 14px; }
+
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+  @media (max-width: 900px) {
+    .hero .shell { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .stage { position: static; justify-self: center; }
+    .flow { grid-template-columns: 1fr; gap: 14px; }
+    .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+  }
+  @media (max-width: 560px) {
+    .shell { padding: 0 20px; }
+    .hero { padding-top: 48px; }
+    section { padding: 56px 0; }
+    .phone { width: 100%; max-width: 352px; }
+    .band { padding: 24px 22px; }
+    .ask { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen.is-active { animation: none; }
+    .tap-hint span { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <span class="brand">Flexible Bodymake Class</span>
+    <span class="stamp">MOCK ／ 未実装</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="shell">
+    <div>
+      <p class="eyebrow">Online Personal Lesson — Booking</p>
+      <h1>レッスンの予約を、<br>サロン生が自分で終わらせられるようにする。</h1>
+      <p>LINEのトーク画面から枠を選ぶだけ。カレンダーへの登録も、当日のMeet URLの連絡も自動で終わります。運営が手を動かすのは、空いている枠を並べるところだけです。</p>
+      <p class="kicker">右の画面は実際に動きます。サロン生が見る流れを、そのままお試しください。</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone">
+        <div class="phone-screen">
+
+          <!-- 1. LINE talk -->
+          <div class="screen is-active" id="screen-1">
+            <div class="screen-bar">Flexible Bodymake Class</div>
+            <div class="screen-body talk">
+              <div class="bubble">オンラインパーソナルレッスンのご予約を受け付けています。下のメニューからお進みください。</div>
+              <p class="talk-time">9:41</p>
+            </div>
+            <div class="richmenu">
+              <button type="button" class="is-primary" data-go="2">レッスンを予約する</button>
+              <button type="button" disabled>予約を確認する</button>
+            </div>
+            <p class="tap-hint"><span>タップしてください</span></p>
+          </div>
+
+          <!-- 2. choose -->
+          <div class="screen" id="screen-2">
+            <div class="screen-bar">ご予約</div>
+            <div class="screen-body">
+              <div class="whoami">
+                <span class="avatar">みな</span>
+                <span>
+                  <strong>山田 みなみ さん</strong>
+                  <small>LINEアカウントで確認済み</small>
+                </span>
+              </div>
+
+              <p class="field-label">日にちを選ぶ</p>
+              <div class="chips" id="dates">
+                <button type="button" class="chip" aria-pressed="false" data-date="9月10日(木)">9月10日(木)</button>
+                <button type="button" class="chip" aria-pressed="false" data-date="9月16日(水)">9月16日(水)</button>
+                <button type="button" class="chip" aria-pressed="false" data-date="9月18日(金)">9月18日(金)</button>
+              </div>
+
+              <p class="field-label">時間を選ぶ</p>
+              <div class="slot-list" id="slots">
+                <button type="button" class="slot" aria-pressed="false" data-time="10:00〜10:30">
+                  <span>10:00〜10:30</span><em>30分</em>
+                </button>
+                <button type="button" class="slot" aria-pressed="false" data-time="14:00〜14:30">
+                  <span>14:00〜14:30</span><em>30分</em>
+                </button>
+                <button type="button" class="slot" aria-pressed="false" data-time="20:00〜20:30">
+                  <span>20:00〜20:30</span><em>30分</em>
+                </button>
+              </div>
+            </div>
+            <div class="screen-foot">
+              <button type="button" class="primary-btn" id="toConfirm" disabled>この枠で進む</button>
+            </div>
+          </div>
+
+          <!-- 3. confirm -->
+          <div class="screen" id="screen-3">
+            <div class="screen-bar">ご予約の確認</div>
+            <div class="screen-body">
+              <dl class="receipt">
+                <div><dt>日時</dt><dd id="sumWhen">-</dd></div>
+                <div><dt>コース</dt><dd>オンラインパーソナル 30分</dd></div>
+                <div><dt>お名前</dt><dd>山田 みなみ 様</dd></div>
+                <div><dt>参加方法</dt><dd>Google Meet</dd></div>
+              </dl>
+              <p class="receipt-note">確定すると、当日のご参加URLがLINEに届きます。</p>
+            </div>
+            <div class="screen-foot">
+              <button type="button" class="primary-btn" data-go="4">予約を確定する</button>
+              <button type="button" class="ghost-btn" data-go="2">選び直す</button>
+            </div>
+          </div>
+
+          <!-- 4. done -->
+          <div class="screen" id="screen-4">
+            <div class="screen-bar">ご予約の完了</div>
+            <div class="screen-body">
+              <svg class="done-mark" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+                <circle cx="26" cy="26" r="25" fill="none" stroke="#0D3157" stroke-width="1.5"></circle>
+                <path d="M16 26.5 L23 33.5 L36.5 19" fill="none" stroke="#0D3157" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <h3 class="done-title">ご予約が完了しました</h3>
+              <p class="done-when" id="doneWhen">-</p>
+
+              <p class="push-label">LINEに届くお知らせ</p>
+              <div class="push">
+                <div class="bubble">
+                  山田 みなみ様<br><br>
+                  オンラインパーソナルレッスンのご予約を承りました。<br><br>
+                  日時: <span id="pushWhen">-</span><br>
+                  コース: 30分<br><br>
+                  当日はこちらからご参加ください。<br>
+                  <a href="#" onclick="return false;">https://meet.google.com/xxx-yyyy-zzz</a>
+                </div>
+              </div>
+            </div>
+            <div class="screen-foot">
+              <button type="button" class="ghost-btn" data-go="1">最初から見る</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="steps" id="steps" aria-hidden="true">
+        <i class="is-on"></i><i></i><i></i><i></i>
+      </div>
+      <button type="button" class="restart" data-go="1">最初の画面に戻す</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow">What changes</p>
+      <h2>変わるのは、予約が決まったあとの手間です</h2>
+      <p>予約枠を用意するところは今までどおり手作業です。そのかわり、決まったあとに発生していた連絡がなくなります。</p>
+    </div>
+
+    <div class="compare">
+      <div class="band band-now">
+        <h3>いまの流れ</h3>
+        <ul>
+          <li>サロン生からLINEで希望日時が届く</li>
+          <li>空いているか確認して返信する</li>
+          <li>カレンダーに予定を入れ、Meetを発行する</li>
+          <li>URLをLINEで送る</li>
+          <li>前日にリマインドを送る</li>
+        </ul>
+      </div>
+
+      <div class="band band-next">
+        <h3>予約システムを入れたあと</h3>
+        <ul>
+          <li>空いている枠を並べておく（ここだけ手作業）</li>
+          <li><strong>サロン生が自分で枠を選んで確定する</strong></li>
+          <li>カレンダー登録とMeet発行は自動</li>
+          <li>URLはその場でLINEに届く</li>
+          <li>前日リマインドも自動で送る</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>仕組みは3つの部品でできています</h2>
+      <p>新しいツールの契約は必要ありません。すでにお使いのスプレッドシート、Googleカレンダー、LINE公式アカウントをつなぎます。</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <span class="no">Step 01</span>
+        <h3>スプレッドシートに枠を並べる</h3>
+        <p>日付・時間・コースを入力しておきます。予約が入った枠は自動で「予約済」に変わります。</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="34" height="12" viewBox="0 0 34 12"><path d="M0 6h30M25 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="flow-step">
+        <span class="no">Step 02</span>
+        <h3>サロン生がLINEから予約する</h3>
+        <p>公式アカウントのメニューから開くので、誰が予約したかは自動で分かります。名前を選ぶ操作はありません。</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">
+        <svg width="34" height="12" viewBox="0 0 34 12"><path d="M0 6h30M25 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="flow-step">
+        <span class="no">Step 03</span>
+        <h3>カレンダーとLINEに自動で反映</h3>
+        <p>Meet付きの予定が作られ、URLがその場でLINEに届きます。同じ枠が二重に埋まることはありません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <div class="section-head">
+      <p class="eyebrow">Before we build</p>
+      <h2>作る前に決めていただきたいこと</h2>
+      <p>ここが決まれば、開発に入れます。現時点では未確定のため、モックの数値・名前はすべて仮のものです。</p>
+    </div>
+
+    <div class="asks">
+      <div class="ask">
+        <span class="tag">要ご確認</span>
+        <div>
+          <h3>LINE公式アカウントの設定権限</h3>
+          <p>サロン生専用アカウントで予約通知を送るため、Messaging APIの設定情報が必要です。対面パーソナルレッスンの自動送信を作ったときと同じ手順になります。</p>
+        </div>
+      </div>
+      <div class="ask">
+        <span class="tag">要ご確認</span>
+        <div>
+          <h3>予約できる回数と対象</h3>
+          <p>ポイント特典のオンラインパーソナルレッスンは1回限りの特典です。今後有料でも実施する可能性を見込んで、回数の数え方をどうするか決めておきたいです。</p>
+        </div>
+      </div>
+      <div class="ask">
+        <span class="tag">要ご確認</span>
+        <div>
+          <h3>予約が入ったときの共有先</h3>
+          <p>カレンダー通知に加えて、どなたにどの形でお知らせするかを決めます。運営側の共有方法もあわせて整理します。</p>
+        </div>
+      </div>
+      <div class="ask">
+        <span class="tag">要ご確認</span>
+        <div>
+          <h3>リマインドを送るタイミング</h3>
+          <p>前日に送る想定です。時刻をご指定ください。（文面は案をこちらで作成します。）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <p class="name">Flexible Bodymake Class</p>
+    <p>オンラインパーソナルレッスン 予約システム ご提案モック</p>
+    <p>この画面は動作イメージです。実際のシステムとはつながっていません。表示されている氏名・日付・URLはすべて仮のものです。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var state = { date: '', time: '' };
+
+  function screens() { return document.querySelectorAll('.screen'); }
+
+  function go(n) {
+    screens().forEach(function (el, i) {
+      el.classList.toggle('is-active', i === n - 1);
+    });
+    document.querySelectorAll('#steps i').forEach(function (dot, i) {
+      dot.classList.toggle('is-on', i === n - 1);
+    });
+    if (n === 1) reset();
+    document.querySelector('.phone-screen').scrollTop = 0;
+  }
+
+  function reset() {
+    state.date = '';
+    state.time = '';
+    document.querySelectorAll('#dates .chip, #slots .slot').forEach(function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    document.getElementById('toConfirm').disabled = true;
+  }
+
+  function pick(container, attr, key) {
+    container.addEventListener('click', function (e) {
+      var button = e.target.closest('[' + attr + ']');
+      if (!button) return;
+      Array.prototype.forEach.call(container.children, function (b) {
+        b.setAttribute('aria-pressed', String(b === button));
+      });
+      state[key] = button.getAttribute(attr);
+      document.getElementById('toConfirm').disabled = !(state.date && state.time);
+    });
+  }
+
+  pick(document.getElementById('dates'), 'data-date', 'date');
+  pick(document.getElementById('slots'), 'data-time', 'time');
+
+  document.getElementById('toConfirm').addEventListener('click', function () {
+    var when = state.date + ' ' + state.time;
+    document.getElementById('sumWhen').textContent = when;
+    document.getElementById('doneWhen').textContent = when;
+    document.getElementById('pushWhen').textContent = when;
+    go(3);
+  });
+
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-go]');
+    if (!button) return;
+    go(Number(button.getAttribute('data-go')));
+  });
+})();
+</script>
+
+</body>
+</html>
