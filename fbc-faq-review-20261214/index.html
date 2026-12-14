@@ -61,6 +61,8 @@ summary .ico{margin-left:auto;color:var(--navy)}
 .answer p{margin:0;max-width:40em}
 #help{background:var(--ice);padding:40px 6%;border-radius:14px}
 #help p{max-width:40em;margin-bottom:0}
+#help p + p{margin-top:0}
+#help .channel{display:inline-block}
 footer{justify-content:space-between;padding:36px 0;color:var(--muted);font-size:13px}
 @media(max-width:950px){
  main{grid-template-columns:1fr;gap:30px;padding-block:26px 42px}
@@ -228,7 +230,8 @@ nav [aria-pressed=true] small{text-decoration:underline;text-underline-offset:4p
 </main>
 <section class="wrap" id="help">
  <h2>解決しないときは</h2>
- <p>LIVEレッスンの最後の質疑応答で、タイチに直接質問できます。Discordの「講師・運営への質問」チャンネルもご利用ください。</p>
+ <p>LIVEレッスンの最後の質疑応答で、タイチに直接質問できます。</p>
+ <p>Discordの<span class="channel">「講師・運営への質問」</span>チャンネルもご利用ください。</p>
 </section>
 <footer class="wrap">FBC　確認用・承認前<a href="#">ページ上部へ戻る</a></footer>
 <script>
