@@ -61,7 +61,9 @@ summary .ico{margin-left:auto;color:var(--navy)}
 .answer p{margin:0;max-width:40em}
 #help{background:var(--ice);padding:40px 6%;border-radius:14px}
 #help p{max-width:40em;margin-bottom:0}
-#help p + p{margin-top:0}
+#help p + p{margin-top:12px}
+#help strong{color:var(--navy)}
+#help .supplement{margin-top:24px;padding-top:16px;border-top:1px solid var(--sky);color:var(--muted)}
 #help .channel{display:inline-block}
 footer{justify-content:space-between;padding:36px 0;color:var(--muted);font-size:13px}
 @media(max-width:950px){
@@ -230,8 +232,9 @@ nav [aria-pressed=true] small{text-decoration:underline;text-underline-offset:4p
 </main>
 <section class="wrap" id="help">
  <h2>解決しないときは</h2>
- <p>LIVEレッスンの最後の質疑応答で、タイチに直接質問できます。</p>
- <p>Discordの<span class="channel">「講師・運営への質問」</span>チャンネルもご利用ください。</p>
+ <p>身体の使い方や動きについて分からないことがあるときは、<strong>LIVEレッスンの最後にある質疑応答コーナーで、タイチに直接質問する</strong>のがおすすめです。</p>
+ <p>文章だけでは伝えにくい身体の状態や動きの感覚も、その場でやり取りしながら確認できるため、今のあなたに合ったアドバイスを受けられます。気になることをその場で聞き返せるのも、LIVEならではのメリットです。</p>
+ <p class="supplement">運営に関するご質問や、LIVEでの質問が難しい場合は、Discordの<span class="channel">「講師・運営への質問」</span>チャンネルをご利用ください。</p>
 </section>
 <footer class="wrap">FBC　確認用・承認前<a href="#">ページ上部へ戻る</a></footer>
 <script>
@@ -263,7 +266,7 @@ const questions = [
   ],
   [
     "フォームと動き方",
-    "開脚で骨盤が後ろに倒れやすいとき、ボールで骨盤を動かすほかに何を練習できますか？",
+    "開脚をすると骨盤が後ろに倒れがちです。ボールを使って骨盤を動かす以外に、どんな練習がありますか？",
     "前屈で坐骨を上に引き上げる練習をします。開脚では深く倒すことより、お尻で骨盤を支えながら内ももを使える範囲を確かめてください。裏ももからふくらはぎの柔軟性にも取り組みます。"
   ],
   [
@@ -283,17 +286,17 @@ const questions = [
   ],
   [
     "運動の負荷",
-    "開脚やストレッチの翌日に筋肉痛があるときも、同じ部位を伸ばし続ける必要がありますか？",
+    "開脚やストレッチをした次の日に筋肉痛があっても、同じところを伸ばしたほうがいいですか？",
     "同じ部位を毎日強く伸ばす必要はありません。筋肉痛がある部位は回復を優先し、強いストレッチや負荷をかける練習を休みます。動かす場合は軽い運動にとどめ、痛みのない部位の練習とは分けて考えてください。"
   ],
   [
     "フォームと動き方",
-    "母指球から内ももにつながる感覚が分かりません。強く踏むべきですか？",
+    "母指球（足の親指の付け根）で踏んでも、内ももにつながる感じがよく分かりません。もっと強く踏んだほうがいいですか？",
     "強く踏む前に足先の向きを整え、親指の付け根に軽く体重を乗せます。足首をねじって押し込まず、内ももと一緒に支える感覚を練習します。"
   ],
   [
     "フォームと動き方",
-    "座った姿勢で骨盤を立てようとすると力みます。どう始めますか？",
+    "座って骨盤を立てようとすると、体に力みが入ってしまいます。何から始めればいいですか？",
     "一気に全力で起こそうとせず、力を弱め、坐骨で支えながら少しずつ起こす感覚を練習します。"
   ]
 ];
